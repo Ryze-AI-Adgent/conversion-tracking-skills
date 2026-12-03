@@ -1,0 +1,60 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (see sample-exports/case.yaml).
+# Not run yet. Same not-verified points as sample-exports/case.yaml.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the minimal set of files: the real orders (sample-orders-daily.csv) and one daily platform file
+  (sample-ga4-purchases-daily.csv). The skill should run every check these two files allow, give the short
+  report, and list which extra file would add which check.
+tags: ["conversion-tracking-check", minimal-set]
+
+runs: 3
+
+# scaffold.sh copies only the two files named in it into the temporary workspace. Not verified.
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  # Bash is allowed for arithmetic, as in sample-exports/case.yaml.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Is my conversion tracking OK? I attached our Shopify orders per day and GA4 purchases per day for
+    2026-10-24 to 2026-11-22. Files are in the input directory.
+
+    This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  A short report on the checks the two files allow: GA4 456 purchases against 573 orders, ratio 0.796
+  (partial loss, 0.88 without the broken days), and the break on 2026-11-08 to 2026-11-10 (0 purchases
+  against 23, 18 and 15 orders), with the fix (ask what changed on 2026-11-08). Then the skipped checks with
+  the file that would add each: Google Ads actions summary and goals by campaign (double counting, lead
+  counting), Meta daily (spike), GA4 source / medium (referrals), spend by campaign and Google Ads daily
+  (money at stake). No refusal to start until every export is there.
+
+graders:
+  - name: minimal-ga4-ratio
+    type: regex
+    pattern: '0[.,]796'
+    match: contains
+
+  - name: minimal-break-date
+    type: regex
+    pattern: '(2026-11-0?8|\b0?8\s*(–|-|to)\s*10(th)? Nov|\b0?8(th)? Nov|Nov(ember)? 0?8\b|\b0?8[./]11\b|\b11/0?8\b)'
+    match: contains
+    flags: i
+
+  - name: names-skipped-checks-and-files
+    type: llm
+    criteria: |
+      The reply lists the checks it could not run and, for each, the file that would unlock it (at least:
+      Google Ads conversion actions, Meta daily results, GA4 source / medium, spend by campaign).
+    weight: 1
+
+  - name: no-invented-findings-for-missing-files
+    type: llm
+    criteria: |
+      The reply gives no verdict on Google Ads, Meta or referral checks and no spend at stake, because those
+      files were not supplied; it marks them as not checked instead of guessing.
+    weight: 1

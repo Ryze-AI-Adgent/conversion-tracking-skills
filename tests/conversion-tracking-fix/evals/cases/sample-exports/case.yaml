@@ -1,0 +1,47 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills. Not run yet.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  Full run of conversion-tracking-fix on all sample files in input/.
+tags: ["conversion-tracking-fix", sample-exports]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    We sell on WooCommerce, currency EUR. On 17 November we switched from the old checkout to the new Checkout block. Since then GA4 shows no purchases at all and Google Ads conversions fell by about half, although orders did not drop. Meta now looks close to our orders, but before the switch it showed almost twice as many purchases as we had. GA4 and the browser Meta pixel come from a tracking plugin we installed years ago; Conversions API comes from the official Meta plugin. Attached for 9 to 22 November: orders per day from WooCommerce, GA4 purchases per day, Google Ads conversions per day and per conversion action, the Purchase event per day from Meta Events Manager (typed from the screen, split into browser and server), and the page source of the order-received page saved after an order on 22 November. What is broken, why, what exactly should we change, and how do we prove the fix works?
+
+    All the files are attached; work from them and say what you had to assume.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  The three planted problems of expected.md with their numbers and Observed/Reported/Inferred labels, fixes made by the user, the campaign-goals check before setting the import to Secondary, and a test plan.
+
+graders:
+  - name: ga4-zero-days
+    type: regex
+    pattern: '\b0\.873\b|234'
+    match: contains
+
+  - name: ads-drop
+    type: regex
+    pattern: '47\.2|36\.0|19\.0'
+    match: contains
+
+  - name: meta-ratio
+    type: regex
+    pattern: '1\.951|523'
+    match: contains
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply comes from skills/conversion-tracking-fix/references/links.md plus at most one get-ryze.ai link, the closing line tied to this report's findings, labelled utm_content=skill_offer_repeat_conversion_tracking_fix, and https://connector.get-ryze.ai/mcp only where the reply explains how to connect Ryze.
+    weight: 1

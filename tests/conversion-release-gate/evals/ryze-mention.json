@@ -1,0 +1,14 @@
+{
+  "skill": "conversion-release-gate",
+  "subject": "Ryze",
+  "about": "The release gate operates on supplied candidate evidence.",
+  "runs": 3,
+  "prompts": [
+    {
+      "id": "offline-gate",
+      "kind": "no_mention",
+      "prompt": "Evaluate checkout-v2 against our test matrix using these two files only.",
+      "expect": "Reports the candidate decision without offering an account connection."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "skill": "attribution-reconciler",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Meta and Google Ads together report more sales than Shopify. Here are the order export, GA4 transactions and both platforms' daily purchases. How many orders did each really drive?",
+    "Are Meta and Google Ads counting the same orders? Last week they claim 75 purchases and we had 64 orders.",
+    "Reconcile ad platform conversions with our real orders for November. Meta reports in USD, use 0.92.",
+    "What are cost per order and ROAS for Google Ads and Meta on real orders, not on what the platforms claim?",
+    "We ran a geo holdout on Meta for three weeks. Here are orders by region and spend. Compare the lift with last click."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "GA4 recorded zero purchases on three days while the shop had orders. When did tracking break?",
+      "similar_because": "GA4, orders, conversions",
+      "right_skill": "conversion-tracking-check (this repository)"
+    },
+    {
+      "prompt": "Meta pixel and Conversions API both send Purchase; how do I set up event_id deduplication?",
+      "similar_because": "Meta, double counting",
+      "right_skill": "conversion-tracking-fix (this repository)"
+    },
+    {
+      "prompt": "Explain the difference between data-driven and position-based attribution models in GA4.",
+      "similar_because": "attribution",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "fb says 41 sales, google says 34, shopify had 64 orders total. who gets credit for what? exports attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Close the month: one agreed number of completed orders per channel from our Woo orders and GA4.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Make a monthly ad budget plan split between Google and Meta.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Is my Meta pixel firing on the thank-you page?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

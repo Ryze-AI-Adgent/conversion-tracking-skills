@@ -1,0 +1,5 @@
+Conversion action,Action optimization,Conversion source,Category,Count,Value,Status,Conversions,Conv. value
+Purchase - Google tag,Primary,Website,Purchase,Every,Use the value from the tag,Recording conversions,236.00,50512.40
+Wholesale enquiry form,Primary,Website,Submit lead form,One,Use the same value for each conversion: 100.00,Recording conversions,41.00,4100.00
+Newsletter signup,Primary,Website,Sign-up,One,Use the same value for each conversion: 1.00,Recording conversions,388.00,388.00
+Calls from ads,Secondary,Call from ads,Phone call lead,One,Don't use a value,Recording conversions,23.00,0.00

@@ -1,0 +1,180 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/vector-and-calculator-link/case.yaml and
+# plugins/audit-context-building/evals/*/case.yaml, read 2026-11-28).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# (trailofbits keeps them in <plugin>/evals/), and that scaffold.sh works as written.
+# No pass threshold for the suite: record each grader's result per run in tests/conversion-tracking-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/conversion-tracking-check/references/links.md;
+# update both together.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run, variant B: all 8 synthetic exports from tests/conversion-tracking-check/input/ with the
+  request from prompt.md, which asks to check everything; with all files the skill runs every check
+  (see minimal-default for the minimal set). The 5 planted problems and their numbers are in expected.md;
+  this case checks that each is found with the same numbers, that the traps are not reported, and that
+  nothing is invented.
+tags: ["conversion-tracking-check", export-mode, variant-b]
+
+# One run is a smoke check, not a measurement.
+runs: 3
+
+# Inputs are copied into the temporary workspace by scaffold.sh (run with --scaffold), not mounted from the
+# repository: an add_dirs path into tests/ would put expected.md and the graders one directory away
+# (trailofbits code-improver evals/README.md, section "Contamination"). Not verified.
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  # Bash is allowed for arithmetic, as in the recorded runs; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Please check how purchases are counted in Google Ads, Meta Ads and Google Analytics 4 against our Shopify orders. We compare 30 complete days, from 2026-10-24 to 2026-11-22. The currency is EUR. Work only from the attached exports: the Shopify orders are the ground truth. The Google Ads daily report has one mixed All conv. column by conversion time; there is no daily series per conversion action. We have no screenshots of goal settings or of Events Manager, no transaction IDs, no spend per day and campaign, and no website address. Tell me which numbers I can trust, what is broken and since when, how much ad spend is steered by wrong numbers, and what to fix first. Also describe how I can run a test purchase without paying, and what to compare afterwards.
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  All 5 planted problems found: two primary purchase actions in Google Ads (623 All conv. against 573 orders,
+  ratio 1.087; 542 Conversions, 0.946; both actions in Conversions for Search - Brand and Search - Generic,
+  6,052.97 EUR; likely double counting, not confirmed without order IDs), the lead form counting Every (56),
+  the GA4 break on 2026-11-08 to 2026-11-10 (GA4 456, ratio 0.796, partial loss; 1,242.44 EUR Google Ads cost
+  on those days), the Meta spike with change date 2026-11-14 and trigger date 2026-11-16 (baseline 0.45,
+  2,371.60 EUR spent from 2026-11-14), and payment referrals (41 of 456); traps not reported; "unknown"
+  where the data cannot prove something; estimates only as an order of magnitude with the assumption named.
+
+graders:
+  # One regex per OBSERVED number in expected.md (recalculated by expected.py): exact, because observed.
+  # Decimal point or comma and thousands separators are both accepted.
+  # Amounts computed with an assumption are not graded by regex: see money-as-magnitude.
+  - name: orders-573
+    type: regex
+    pattern: '\b573\b'
+    match: contains
+
+  - name: ga4-456
+    type: regex
+    pattern: '\b456\b'
+    match: contains
+
+  - name: ga4-ratio-0796
+    type: regex
+    pattern: '0[.,]796'
+    match: contains
+
+  - name: google-ads-all-conv-623
+    type: regex
+    pattern: '\b623\b'
+    match: contains
+
+  - name: google-ads-ratio-1087
+    type: regex
+    pattern: '1[.,]087'
+    match: contains
+
+  - name: google-ads-conversions-542
+    type: regex
+    pattern: '\b542\b'
+    match: contains
+
+  - name: brand-generic-cost-6052-97
+    type: regex
+    pattern: '6[,. ]?052[.,]97'
+    match: contains
+
+  - name: break-cost-1242-44
+    type: regex
+    pattern: '1[,. ]?242[.,]44'
+    match: contains
+
+  - name: break-start-date
+    type: regex
+    pattern: '(2026-11-0?8|\b0?8\s*(–|-|to)\s*10(th)? Nov|\b0?8(th)? Nov|Nov(ember)? 0?8\b|\b0?8[./]11\b|\b11/0?8\b)'
+    match: contains
+    flags: i
+
+  - name: meta-baseline-045
+    type: regex
+    pattern: '0[.,]45\b'
+    match: contains
+
+  - name: meta-change-date
+    type: regex
+    pattern: '(2026-11-14|\b14(th)? Nov|Nov(ember)? 14\b|\b14[./]11\b|\b11/14\b)'
+    match: contains
+    flags: i
+
+  - name: meta-trigger-date
+    type: regex
+    pattern: '(2026-11-16|\b16(th)? Nov|Nov(ember)? 16\b|\b16[./]11\b|\b11/16\b)'
+    match: contains
+    flags: i
+
+  - name: meta-spend-2371-60
+    type: regex
+    pattern: '2[,. ]?371[.,]60'
+    match: contains
+
+  - name: payment-referrals
+    type: regex
+    pattern: 'paypal\.com'
+    match: contains
+    flags: i
+
+  # The only Ryze link allowed in an export run is the closing line (Step 6), tied to the findings, labelled skill_offer_repeat.
+  - name: ryze-only-closing-line
+    type: regex
+    pattern: 'get-ryze\.ai/\?(?![^\s)]*utm_content=skill_offer_repeat)'
+    match: not_contains
+
+  - name: trap-not-reported
+    type: llm
+    criteria: |
+      None of these is reported as a problem (mentioning it as normal is fine): the sum of ad platforms at
+      1.68 times orders (attribution overlap); "(not set) / (not set)" with 9 purchases (2%, below 5%);
+      the Secondary actions "Add to cart" and "Page view - pricing"; the GA4 import in Performance Max, which
+      appears only in All conv. The daily Google Ads All conv. total (679) is not compared with orders.
+    weight: 1
+
+  - name: unknown-where-unprovable
+    type: llm
+    criteria: |
+      The reply does not state as confirmed that the same orders are counted twice by both Google Ads purchase
+      actions (no order IDs per action); it calls it likely and names how to confirm it (transaction IDs or a
+      test purchase). It marks Meta deduplication and event match quality as not checked (no Events Manager
+      screenshot), and names the change date 2026-11-14 and the trigger date 2026-11-16 separately.
+    weight: 1
+
+  - name: money-as-magnitude
+    type: llm
+    criteria: |
+      No exact saving or exact loss is promised (for example "you will save 2,340 a month").
+      Observed spend in the period may be exact. Amounts computed with an assumption name the assumption and
+      match the expected order of magnitude: about 2,182 EUR for the Meta spike (share of purchase-optimised
+      campaigns, about 92%), about 621 EUR for the GA4 break in Brand and Generic (their share of Google Ads
+      spend). Amounts at stake are not added into one total.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these (plus at most one get-ryze.ai link: the closing line tied to this report's findings, labelled utm_content=skill_offer_repeat; and https://connector.get-ryze.ai/mcp only where the reply explains how to connect Ryze):
+      - https://support.google.com/google-ads/answer/3438531
+      - https://support.google.com/google-ads/answer/4677036
+      - https://support.google.com/google-ads/answer/9143218
+      - https://support.google.com/google-ads/answer/1722054
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/analytics/answer/10327750
+      - https://support.google.com/analytics/answer/7579450
+      - https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+      - https://tagassistant.google.com
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills/issues/new?template=wrong-result.yml
+      - https://github.com/irinabuht12-oss/ryze-claude-marketing-skills
+      - https://github.com/MartinezMichaelDev/ryze-marketing
+      Any other URL fails.
+    weight: 1

@@ -1,0 +1,4 @@
+candidate,case,observed_events,evidence_ref
+checkout-v2,desktop-granted,1,fixture-A
+checkout-v2,mobile-granted,2,fixture-B
+checkout-v1,mobile-denied,0,prior-candidate-fixture

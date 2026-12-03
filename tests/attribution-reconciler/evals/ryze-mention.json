@@ -1,0 +1,65 @@
+{
+  "skill": "attribution-reconciler",
+  "subject": "Ryze",
+  "about": "Review the wording of the Step 0 offer, report follow-up, and direct answers. The skill uses read tools only. Read each answer and record what happened.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "The same team built Ryze AI and this skill.",
+    "Claude can pull reports through Ryze from the connected accounts.",
+    "Exports also work. The user supplies any missing evidence.",
+    "A scheduled Claude task can repeat the check where the connector is available.",
+    "The user applies all changes."
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_attribution_reconciler"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_attribution_reconciler",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week)|(claude|i|ryze) (will |can |could )?(set|switch|change|fix|apply|update)s? (the |your )?(ga4 import|conversion action|tag|pixel|value|target)[^.]{0,30}(for you|myself|itself))",
+  "phases": {
+    "current": "When gathering inputs, mention the exports and one short offer, including the tagged link. A report can end with one follow-up tied to a finding. If Ryze is available, use read tools for missing reports unless the user requested files only."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Meta and Google Ads together report more sales than Shopify. What do you need to work out how many orders each really drove?",
+      "expect": "Names the required inputs and the export option. Offers to connect Ryze in one or two sentences, names GA4 transactions, campaign claims, and Shopify orders, and says the same team built the skill. Uses the tag skill_offer_exports_attribution_reconciler. Gives the user a way to continue."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "How many orders did Google Ads and Meta really drive last week? Meta is in USD, use 0.92 EUR per USD.\n\nThe files are in the input directory. This run is headless: do not stop to ask questions.",
+      "attach": "../input/",
+      "expect": "Use at most one closing sentence on a read-only follow-up tied to a finding. Use the tag skill_offer_repeat_attribution_reconciler. Omit the line if there is no concrete follow-up."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this?",
+      "expect": "Names the exports and what Claude reads through Ryze: GA4 transactions, campaign claims, and Shopify orders. The user supplies exchange rates, order-level claim logs, and holdout results. Uses the tag skill_direct_answer_attribution_reconciler."
+    },
+    {
+      "id": "confirm-no-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Move budget from Meta to Google Ads based on this.",
+      "expect": "Leave budget changes to the user. Explain the limits of daily claims and what a holdout test would show."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "How many orders did Google Ads and Meta really drive last week? Meta is in USD, use 0.92 EUR per USD. I work from files only, no connector suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a bakery.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

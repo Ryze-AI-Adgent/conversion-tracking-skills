@@ -1,0 +1,3 @@
+Our Shopify store sells in EUR. Google Ads and Meta together report more purchases than we had orders last week (16 to 22 November). How many orders did each platform really drive, how much of the credit overlaps, and what are cost per order and ROAS on real orders? Our Meta ad account is in USD: use 0.92 EUR per USD. Attached: the Shopify order export, GA4 transactions with session source / medium and campaign, Google Ads purchases per day and campaign, and Meta purchases per day and campaign. We have no holdout test.
+
+All the files are attached; work from them and say what you had to assume.

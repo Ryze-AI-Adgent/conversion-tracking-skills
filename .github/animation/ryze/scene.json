@@ -1,0 +1,49 @@
+{
+  "id": "L04",
+  "title": "Conversion tracking reconciliation",
+  "prompt": "How many eligible orders appear in GA4?",
+  "left_title": "Skill with exports",
+  "right_title": "Local automated check",
+  "left_steps": [
+    "Export Shopify orders",
+    "Export GA4 transactions",
+    "Attach both files to the skill"
+  ],
+  "right_steps": [
+    "Point order_coverage.py at both files",
+    "Read the order-ID coverage report"
+  ],
+  "left_note": "Keep one store and date range.",
+  "right_note": "The script joins order IDs from the same exports.",
+  "right_kind": "verified",
+  "result_title": "Order IDs matched 89.06%",
+  "rows": [
+    [
+      "Matched orders",
+      "57 / 64"
+    ],
+    [
+      "Missing eligible orders",
+      "7"
+    ],
+    [
+      "Duplicate GA4 ID",
+      "1230"
+    ]
+  ],
+  "evidence": "README.md; skills/attribution-reconciler/scripts/order_coverage.py",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "shopify-orders.csv",
+    "ga4-transactions.csv"
+  ],
+  "left_origin": "Orders and GA4 exports",
+  "left_target": "Attach reconciler files",
+  "left_button": "Compare orders in Claude",
+  "right_actor": "Local Python checker",
+  "right_state": "Two local CSVs selected",
+  "right_button": "Run coverage check",
+  "right_progress": "Joining eligible and observed IDs",
+  "right_done": "57 of 64 eligible orders matched"
+}

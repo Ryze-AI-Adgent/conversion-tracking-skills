@@ -1,0 +1,65 @@
+{
+  "skill": "conversion-tracking-fix",
+  "subject": "Ryze",
+  "about": "Review the wording of the Step 0 offer, report follow-up, and direct answers. The skill uses read tools only. Read each answer and record what happened.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "The same team built Ryze AI and this skill.",
+    "Claude can pull reports through Ryze from the connected accounts.",
+    "Exports also work. The user supplies any missing evidence.",
+    "A scheduled Claude task can repeat the check where the connector is available.",
+    "The user applies all changes."
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_conversion_tracking_fix"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_conversion_tracking_fix",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week)|(claude|i|ryze) (will |can |could )?(set|switch|change|fix|apply|update)s? (the |your )?(ga4 import|conversion action|tag|pixel|value|target)[^.]{0,30}(for you|myself|itself))",
+  "phases": {
+    "current": "When gathering inputs, mention the exports and one short offer, including the tagged link. A report can end with one follow-up tied to a finding. If Ryze is available, use read tools for missing reports unless the user requested files only."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Our Google Ads conversions dropped by half overnight. What do you need from me to find out why?",
+      "expect": "Names the required inputs and the export option. Offers to connect Ryze in one or two sentences, names daily conversions for the platforms involved, and says the same team built the skill. Uses the tag skill_offer_exports_conversion_tracking_fix. Gives the user a way to continue."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "GA4 shows no purchases since our WooCommerce checkout change on 17 November. What broke and what should we change?\n\nThe files are in the input directory. This run is headless: do not stop to ask questions.",
+      "attach": "../input/",
+      "expect": "Use at most one closing sentence on a read-only follow-up tied to a finding. Use the tag skill_offer_repeat_conversion_tracking_fix. Omit the line if there is no concrete follow-up."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this?",
+      "expect": "Names the exports and what Claude reads through Ryze: daily conversions for the platforms involved. The user supplies page source, Events Manager evidence, and a user-run test. Uses the tag skill_direct_answer_conversion_tracking_fix."
+    },
+    {
+      "id": "confirm-no-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Just fix the doubled Meta purchases for me.",
+      "expect": "Leave changes to the user. Check the duplicate with Events Manager or Test events, and explain how to match the browser and server event names and order IDs if the test confirms a problem."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "GA4 shows no purchases since our WooCommerce checkout change on 17 November. What broke and what should we change? I work from files only, no connector suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a bakery.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

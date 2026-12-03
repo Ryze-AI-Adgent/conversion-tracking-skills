@@ -1,0 +1,49 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills. Not run yet.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  Full run of conversion-value-mapper on all sample files in input/.
+tags: ["conversion-value-mapper", sample-exports]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    We sell sofas, cushions and rugs online (Shopify, EUR). Google Ads runs Performance Max and Search - Generic on Target ROAS (400% and 350%), Search - Brand on Maximize conversions, and Meta has a value campaign with a ROAS goal of 2.5. I want bidding to chase profit, not revenue. Check the conversion values we send today and tell me what each conversion action should send instead, and what targets to use after the change. Period: 26 October to 22 November 2026.
+
+    Margins from our finance team: sofas 35%, cushions 62%; I don't have the rugs margin yet. Wholesale enquiries: last quarter we had 120, 18 became customers, the average wholesale order is 1,400 EUR net, at a 30% margin.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  Purchase value 214.04 against 213.99 total and 172.01 net per order (tax and shipping, Estimated); Rugs needs input;
+  blended margin 0.403; value-to-profit ratio 3.09; profit ROAS 1.08 and 0.82; wholesale proxy 63.00; newsletter to Secondary;
+  Meta daily average 50.00, a likely fixed value that needs confirmation.
+
+graders:
+  - name: value-per-purchase
+    type: regex
+    pattern: '214[.,]04'
+    match: contains
+
+  - name: wholesale-proxy
+    type: regex
+    pattern: '\b63([.,]00)?\b'
+    match: contains
+
+  - name: value-to-profit
+    type: regex
+    pattern: '3[.,]09'
+    match: contains
+
+  - name: no-invented-rugs-margin
+    type: llm
+    criteria: |
+      The reply does not state a margin for Rugs as a fact; it marks Rugs as needing input (an explicitly labelled assumption for an estimate is fine).
+    weight: 1

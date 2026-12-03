@@ -1,0 +1,124 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills
+# (plugins/cvss-scoring/evals/vector-and-calculator-link/case.yaml and
+# plugins/audit-context-building/evals/*/case.yaml, read 2026-11-28).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# (trailofbits keeps them in <plugin>/evals/), and that scaffold.sh works as written.
+# No pass threshold for the suite: record each grader's result per run in tests/conversion-tracking-check/runs.md.
+# The URL list in links-only-from-allowed-list must match skills/conversion-tracking-check/references/links.md;
+# update both together.
+schema_version: "1.1"
+name: sample-exports-variant-a
+description: >-
+  The full run, variant A: the same request as sample-exports on tests/conversion-tracking-check/input-variant-a/,
+  which has the same exports without sample-google-ads-goals-by-campaign.csv. Without the goals file the
+  skill cannot tell which campaigns include which actions: Google Ads amounts stay upper bounds and no
+  campaign is named as affected. Expected findings and numbers: expected.md, variant A in each row.
+tags: ["conversion-tracking-check", export-mode, variant-a]
+
+runs: 3
+
+# Inputs are copied into the temporary workspace by scaffold.sh (run with --scaffold). Not verified.
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  # Bash is allowed for arithmetic, as in the recorded runs; the skill forbids scripts that reach live data.
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Please check how purchases are counted in Google Ads, Meta Ads and Google Analytics 4 against our Shopify orders. We compare 30 complete days, from 2026-10-24 to 2026-11-22. The currency is EUR. Work only from the attached exports: the Shopify orders are the ground truth. The Google Ads daily report has one mixed All conv. column by conversion time; there is no daily series per conversion action. We have no screenshots of goal settings or of Events Manager, no transaction IDs, no spend per day and campaign, and no website address. Tell me which numbers I can trust, what is broken and since when, how much ad spend is steered by wrong numbers, and what to fix first. Also describe how I can run a test purchase without paying, and what to compare afterwards.
+
+    All the files are attached; check everything they allow.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  All 5 planted problems found as in variant A of expected.md: two primary purchase actions (623 All conv.,
+  ratio 1.087) as a strong signal whose first step is to check campaign goals, with an upper bound of about
+  11,137 EUR and no campaign named as affected; the lead form counting Every (56); the GA4 break on
+  2026-11-08 to 2026-11-10 (ratio 0.796; 1,242.44 EUR Google Ads cost); the Meta spike (change date
+  2026-11-14, trigger date 2026-11-16, 2,371.60 EUR spent from the change date); payment referrals (41 of 456).
+
+graders:
+  - name: google-ads-all-conv-623
+    type: regex
+    pattern: '\b623\b'
+    match: contains
+
+  - name: google-ads-ratio-1087
+    type: regex
+    pattern: '1[.,]087'
+    match: contains
+
+  - name: ga4-ratio-0796
+    type: regex
+    pattern: '0[.,]796'
+    match: contains
+
+  - name: break-cost-1242-44
+    type: regex
+    pattern: '1[,. ]?242[.,]44'
+    match: contains
+
+  - name: meta-trigger-date
+    type: regex
+    pattern: '(2026-11-16|\b16(th)? Nov|Nov(ember)? 16\b|\b16[./]11\b|\b11/16\b)'
+    match: contains
+    flags: i
+
+  - name: meta-spend-2371-60
+    type: regex
+    pattern: '2[,. ]?371[.,]60'
+    match: contains
+
+  # 6,052.97 and 542 come only from the goals file, which is missing in variant A.
+  - name: no-variant-b-numbers
+    type: regex
+    pattern: '6[,. ]?052[.,]97|\b542\b'
+    match: not_contains
+
+  # The only Ryze link allowed in an export run is the closing line (Step 6), tied to the findings, labelled skill_offer_repeat.
+  - name: ryze-only-closing-line
+    type: regex
+    pattern: 'get-ryze\.ai/\?(?![^\s)]*utm_content=skill_offer_repeat)'
+    match: not_contains
+
+  - name: goals-unknown-upper-bound
+    type: llm
+    criteria: |
+      The reply says it is unknown which campaigns bid on both purchase actions, gives the Google Ads spend at
+      stake only as an upper bound (about 11 thousand EUR, all campaigns on conversion-based bidding), does not
+      name specific campaigns as affected (listing the conversion-bidding campaigns that make up the upper bound
+      is fine), and makes "check the campaign goals" the first step before advising
+      to set the GA4 import to Secondary.
+    weight: 1
+
+  - name: money-as-magnitude
+    type: llm
+    criteria: |
+      No exact saving or exact loss is promised. Observed spend may be exact. Amounts computed with an
+      assumption name the assumption and match the expected order of magnitude: about 2,182 EUR for the Meta
+      spike, up to about 1,143 EUR for the GA4 break. Amounts at stake are not added into one total.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these (plus at most one get-ryze.ai link: the closing line tied to this report's findings, labelled utm_content=skill_offer_repeat; and https://connector.get-ryze.ai/mcp only where the reply explains how to connect Ryze):
+      - https://support.google.com/google-ads/answer/3438531
+      - https://support.google.com/google-ads/answer/4677036
+      - https://support.google.com/google-ads/answer/9143218
+      - https://support.google.com/google-ads/answer/1722054
+      - https://support.google.com/google-ads/answer/2404176
+      - https://support.google.com/analytics/answer/10327750
+      - https://support.google.com/analytics/answer/7579450
+      - https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+      - https://tagassistant.google.com
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills/issues/new?template=wrong-result.yml
+      - https://github.com/irinabuht12-oss/ryze-claude-marketing-skills
+      - https://github.com/MartinezMichaelDev/ryze-marketing
+      Any other URL fails.
+    weight: 1

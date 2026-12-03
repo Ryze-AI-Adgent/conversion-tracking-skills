@@ -1,0 +1,102 @@
+{
+  "skill": "conversion-tracking-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. Every prompt contains the material it refers to; a prompt that says 'the files below' without them makes the agent ask and reads as a miss.",
+  "runs": 3,
+  "should_trigger": [
+    "Can you check my conversion tracking? I run Google Ads and Meta Ads for a Shopify store and I'm not sure the purchase numbers are right.",
+    "Are my Google Ads conversions double counted? I have both a Google tag purchase action and a GA4 imported purchase set as primary.",
+    "Last month Shopify had 573 orders, but Google Ads reports 623 purchases and GA4 only 456. Which number is right, and what is wrong with my setup?",
+    "Meta Ads Manager shows 140 purchases this month but Shopify has 96 orders. Is my pixel counting purchases twice?",
+    "GA4 recorded zero purchases on 8, 9 and 10 November while the shop had 23, 18 and 15 orders on those days. Did my tracking break, and how much ad spend was affected?",
+    "I don't trust the sales numbers my ad platforms report. How do I find out whether the counts match the orders we actually got?",
+    "Audit my GA4 and ads tracking: the leads in our CRM never match what Google Ads and Meta say we got."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Build UTM links for our November newsletter and the Instagram bio so I can see them in GA4.",
+      "similar_because": "GA4, tracking, source / medium",
+      "right_skill": "utm-tracking-generator in marketing-skills (https://github.com/irinabuht12-oss/ryze-claude-marketing-skills)"
+    },
+    {
+      "prompt": "Compare data-driven and last-click attribution for my Google Ads account: which model should I use for bidding?",
+      "similar_because": "Google Ads, conversions, attribution, bidding",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Set up GA4 purchase tracking from scratch for my new WooCommerce checkout, with the purchase event and transaction ID in Google Tag Manager.",
+      "similar_because": "GA4, purchase event, transaction ID, tag",
+      "right_skill": "conversion-tracking-fix (this repository)"
+    },
+    {
+      "prompt": "Write five new Meta ad creatives for our retargeting campaign; purchases have dropped and I think the ads are tired.",
+      "similar_because": "Meta, purchases, campaign",
+      "right_skill": "a Meta creative skill in marketing-skills (https://github.com/irinabuht12-oss/ryze-claude-marketing-skills); exact skill name not checked"
+    },
+    {
+      "prompt": "Our Google Ads cost per conversion went up 30% this month. Which keywords and campaigns should I pause?",
+      "similar_because": "Google Ads, conversions, spend",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Here are our Shopify orders and GA4 transactions for last week. Meta and Google Ads together claim 75 purchases for 64 orders: how many orders did each really drive?",
+      "similar_because": "Meta, Google Ads, Shopify orders, purchases above orders",
+      "right_skill": "attribution-reconciler (this repository)"
+    }
+  ],
+  "holdout": {
+    "written_by": "a separate Claude subagent that did not read the skill description or body; given only a one-line summary of the skill's task",
+    "description_read": false,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "Google Ads says we got 214 conversions last month but Shopify only shows 161 orders that came from paid search. I exported both as CSV (ads_conversions_oct.csv and shopify_orders_oct.csv). Can you go day by day and tell me where the gap is coming from?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "meta is claiming 90 purchases for black friday week and our backend has like 52. pretty sure its double counting. i have the ads manager export and our orders export in the repo, can u check whats going on",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "I run a small agency. Client's GA4 shows 1,340 purchases in Q3, their CRM shows 1,102 closed orders. Before our quarterly review I want to know if GA4 tracking is broken or if it's just timezone/refund stuff. Files are ga4_purchases.csv and crm_orders.csv. Don't change anything, just audit.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our lead gen numbers dont add up. Google Ads: 412 leads in September. Our form backend logged 298 submissions. Both CSVs are in /data. Which days are off and by how much?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Can you reconcile conversions across Google Ads, Meta and GA4 against our actual orders table? I've got four CSV exports for Nov 1-27. I want a daily table showing each platform vs real orders and flag days where any platform is more than 20% off.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "is our facebook pixel actually tracking purchases right? revenue in ads manager is 48k usd for the month but stripe says 31k usd. exported both to csv",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "On 3 days last week GA4 shows zero purchases but we definitely had sales (14, 22 and 19 orders in our Woo export). Compare ga4_export.csv with woo_orders.csv and tell me if the tag broke on those days or if something else happened.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Boss wants to know if we can trust the ROAS in Google Ads before raising budget. Ads reports 3.8x, but when I divide our real order revenue by spend I get ~2.6x. I have daily CSVs for both. Can you check if conversion counting is inflated?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "We just launched a new Shopify store. How do I set up GA4 purchase tracking and the Google Ads conversion tag from scratch with GTM?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Generate UTM links for our spring campaign: Facebook, Instagram, Google Search and a newsletter, landing page is example.com/spring-sale.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Should we switch from last-click to data-driven attribution in GA4 and Google Ads? We spend about 20k USD a month across search and meta, mostly ecommerce. Pros and cons please.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write 5 Meta ad headlines and primary texts for our skincare brand that focus on driving purchases and conversions, budget-friendly angle.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

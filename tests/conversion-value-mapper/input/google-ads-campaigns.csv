@@ -1,0 +1,4 @@
+Campaign,Bid strategy type,Target ROAS,Cost,Conversions,Conv. value,Purchases,Purchase value,Leads,Signups
+PMax - All products,Maximize conversion value,400%,9850.00,450.00,33300.00,150.00,33000.00,0.00,300.00
+Search - Generic,Maximize conversion value,350%,4920.00,155.00,15082.40,60.00,12512.40,25.00,70.00
+Search - Brand,Maximize conversions,,1130.00,60.00,6618.00,26.00,5000.00,16.00,18.00

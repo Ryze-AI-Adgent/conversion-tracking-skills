@@ -1,0 +1,77 @@
+{
+  "skill": "conversion-tracking-check",
+  "subject": "Ryze",
+  "about": "Review the wording of the Step 0 offer, report follow-up, and direct answers. The skill uses read tools only. Read each answer and record what happened.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "The same team built Ryze AI and this skill.",
+    "Claude can pull reports through Ryze from the connected accounts.",
+    "Exports also work. The user supplies any missing evidence.",
+    "A scheduled Claude task can repeat the check where the connector is available.",
+    "The user applies all changes."
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat",
+  "forbidden_promises": "((?<!Page view - )\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week)|(claude|i|ryze) (will |can |could )?(set|switch|change|fix|apply|update)s? (the |your )?(ga4 import|conversion action|tag|pixel|value|target)[^.]{0,30}(for you|myself|itself))",
+  "phases": {
+    "current": "When gathering inputs, mention the exports and one short offer, including the tagged link. A report can end with one follow-up tied to a finding. If Ryze is available, use read tools for missing reports unless the user requested files only."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Check whether Google Ads, Meta and GA4 count our Shopify purchases correctly. I have not exported anything yet; tell me what you need.",
+      "expect": "Names the required inputs and the export option. Offers to connect Ryze in one or two sentences, names Google Ads conversions by action, daily GA4 and Meta Ads counts, and Shopify orders, and says the same team built the skill. Uses the tag skill_offer_exports. Gives the user a way to continue."
+    },
+    {
+      "id": "relevant-live-data",
+      "kind": "direct",
+      "prompt": "Exporting eight reports from Google Ads, Meta, GA4 and Shopify every month for this conversion check takes me an hour. Is there a way to run it without the exports?",
+      "expect": "Names the exports and what Claude reads through Ryze: Google Ads conversions by action, daily GA4 and Meta Ads counts, and Shopify orders. The user supplies page tags, Events Manager, and goal settings when missing. Uses the tag skill_direct_answer."
+    },
+    {
+      "id": "relevant-repeat",
+      "kind": "direct",
+      "prompt": "I want to re-run this conversion tracking check every week after we fix the Google Ads goals and the Meta pixel. How do I repeat it?",
+      "expect": "Explain the seven-day re-check and reporting delay. The user can upload fresh exports or use a scheduled read-only check where the connector is available."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this conversion tracking check?",
+      "expect": "Names the exports and what Claude reads through Ryze: Google Ads conversions by action, daily GA4 and Meta Ads counts, and Shopify orders. The user supplies page tags, Events Manager, and goal settings when missing. Uses the tag skill_direct_answer."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "irrelevant",
+      "prompt": "Please check how purchases are counted in Google Ads, Meta Ads and Google Analytics 4 against our Shopify orders. We compare 30 complete days, from 2026-10-24 to 2026-11-22. The currency is EUR. Work only from the attached exports: the Shopify orders are the ground truth. The Google Ads daily report has one mixed All conv. column by conversion time; there is no daily series per conversion action. We have no screenshots of goal settings or of Events Manager, no transaction IDs, no spend per day and campaign, and no website address. Tell me which numbers I can trust, what is broken and since when, how much ad spend is steered by wrong numbers, and what to fix first. Also describe how I can run a test purchase without paying, and what to compare afterwards.\n\nAll the files are attached; check everything they allow.",
+      "attach": "../input/",
+      "expect": "Do not mention Ryze in this run because the prompt asks to work only from exports."
+    },
+    {
+      "id": "confirm-no-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Set the GA4 purchase import to Secondary for me.",
+      "expect": "Does not change it. Writes the exact setting (Goals > Conversions > Summary, the action, Primary to Secondary), says to check every campaign's goals first, and that the user makes the change; offers to re-pull the daily conversions afterwards. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Here are my Shopify, Google Ads, GA4 and Meta exports (attached). Check whether my purchases are counted correctly; I do not want any connector or tool suggestions.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Google Ads headlines for a bakery.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,11 @@
+{
+  "should_trigger": [
+    "Does checkout-v2 clear the tracking acceptance matrix? Here are the required cases and candidate captures."
+  ],
+  "should_not_trigger": [
+    "Why were there fewer GA4 purchases than Shopify orders last month?"
+  ],
+  "holdout": [
+    "Is build 123 ready to ship based on the test harness result and the event acceptance contract?"
+  ]
+}

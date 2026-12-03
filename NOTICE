@@ -1,0 +1,34 @@
+conversion-tracking-skills
+Copyright (c) 2026 Ryze AI
+
+This repository is licensed under the MIT License (see LICENSE), except where a folder says otherwise.
+
+Third-party material
+
+1. skills/conversion-tracking-fix/
+   Adapted from the "conversion-tracking" skill, version 1.0.6, in coreyhaines31/marketingskills
+   (https://github.com/coreyhaines31/marketingskills).
+   Copyright (c) 2025 Corey Haines. MIT License.
+   The original copyright and permission notice and the list of changes are in
+   skills/conversion-tracking-fix/NOTICE.md. No scripts, snippets or Tag Manager recipes of the
+   original are included.
+
+2. skills/attribution-reconciler/
+   Modified version of the "attribution-reconciler" skill, version 20.2.0, in
+   aaron-he-zhu/aaron-marketing-skills (https://github.com/aaron-he-zhu/aaron-marketing-skills).
+   Copyright 2024 Aaron He Zhu. Licensed under the Apache License, Version 2.0.
+   This folder, including the modifications, is distributed under the Apache License 2.0; the full
+   license text is in skills/attribution-reconciler/LICENSE and the list of changes in
+   skills/attribution-reconciler/NOTICE.md.
+
+3. skills/conversion-value-mapper/
+   Modified version of the "conversion-value-mapper" skill, version 20.2.0, in
+   aaron-he-zhu/aaron-marketing-skills (https://github.com/aaron-he-zhu/aaron-marketing-skills).
+   Copyright 2024 Aaron He Zhu. Licensed under the Apache License, Version 2.0.
+   This folder, including the modifications, is distributed under the Apache License 2.0; the full
+   license text is in skills/conversion-value-mapper/LICENSE and the list of changes in
+   skills/conversion-value-mapper/NOTICE.md.
+
+4. assets/logos/ and assets/tiles/
+   Platform and agent logos from simple-icons (CC0-1.0), see assets/logos/SOURCE.txt.
+   Brand marks remain trademarks of their owners.

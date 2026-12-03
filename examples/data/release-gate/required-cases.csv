@@ -1,0 +1,4 @@
+case,expected_events
+desktop-granted,1
+mobile-granted,1
+mobile-denied,0

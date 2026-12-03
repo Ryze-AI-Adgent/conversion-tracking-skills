@@ -1,0 +1,27 @@
+{
+  "title": "Reconcile order IDs with GA4",
+  "mode": "Local CSV / synthetic Shopify and GA4 records",
+  "command": "python -B skills/attribution-reconciler/scripts/order_coverage.py examples/data/reconcile/shopify-orders.csv examples/data/reconcile/ga4-transactions.csv",
+  "result": [
+    [
+      "green",
+      "57/64 order IDs matched (89.06%)"
+    ],
+    [
+      "amber",
+      "7 eligible orders missing from GA4"
+    ],
+    [
+      "text",
+      "Duplicate GA4 ID: 1230"
+    ],
+    [
+      "text",
+      "Unmatched GA4 ID: 1214"
+    ]
+  ],
+  "exit_code": 0,
+  "footer": "Selected fields from the actual output of the synthetic fixture.",
+  "alt": "The exported Shopify and GA4 files reconcile 57 of 64 eligible order IDs.",
+  "capture_source_commit": "ffdaf9049e4a56ae7b0f248a4fe9d9df01814306"
+}

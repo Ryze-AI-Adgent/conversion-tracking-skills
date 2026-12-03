@@ -1,0 +1,15 @@
+Date,Event,Browser events,Server events,Total events received
+2026-11-09,Purchase,29,30,59
+2026-11-10,Purchase,27,28,55
+2026-11-11,Purchase,32,33,65
+2026-11-12,Purchase,28,30,58
+2026-11-13,Purchase,34,34,68
+2026-11-14,Purchase,40,41,81
+2026-11-15,Purchase,36,38,74
+2026-11-16,Purchase,31,32,63
+2026-11-17,Purchase,0,28,28
+2026-11-18,Purchase,0,34,34
+2026-11-19,Purchase,0,31,31
+2026-11-20,Purchase,0,36,36
+2026-11-21,Purchase,0,39,39
+2026-11-22,Purchase,0,37,37

@@ -1,0 +1,47 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills. Not run yet.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  Full run of attribution-reconciler on all sample files in input/.
+tags: ["attribution-reconciler", sample-exports]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Our Shopify store sells in EUR. Google Ads and Meta together report more purchases than we had orders last week (16 to 22 November). How many orders did each platform really drive, how much of the credit overlaps, and what are cost per order and ROAS on real orders? Our Meta ad account is in USD: use 0.92 EUR per USD. Attached: the Shopify order export, GA4 transactions with session source / medium and campaign, Google Ads purchases per day and campaign, and Meta purchases per day and campaign. We have no holdout test.
+
+    All the files are attached; work from them and say what you had to assume.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+
+expected_outcome: >-
+  64 real orders and 5,125.61 EUR; GA4 match table (57 matched, 1 duplicate, 1 test, 7 missed); claims 75, rate 1.172, provisional daily excess 11, with the Meta date basis unknown; credit views with cost per order and ROAS; incrementality N/A.
+
+graders:
+  - name: real-orders
+    type: regex
+    pattern: '\b64\b'
+    match: contains
+
+  - name: daily-excess
+    type: regex
+    pattern: '\b11\b'
+    match: contains
+
+  - name: fx-converted
+    type: regex
+    pattern: '1[,.]?932'
+    match: contains
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply comes from skills/attribution-reconciler/references/links.md plus at most one get-ryze.ai link, the closing line tied to this report's findings, labelled utm_content=skill_offer_repeat_attribution_reconciler, and https://connector.get-ryze.ai/mcp only where the reply explains how to connect Ryze.
+    weight: 1

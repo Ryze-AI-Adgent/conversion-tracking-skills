@@ -1,0 +1,33 @@
+{
+  "name": "conversion-tracking",
+  "displayName": "Conversion Tracking Skills by Ryze AI",
+  "version": "1.2.1",
+  "description": "Conversion tracking Claude skills by Ryze AI. Check Google Ads, Meta Ads, and GA4 against real orders. Diagnose tracking breaks, reconcile attribution, check conversion values, and evaluate release test evidence.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-conversion-tracking-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-conversion-tracking-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills",
+  "license": "MIT AND Apache-2.0",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "conversion-tracking",
+    "conversion-tracking-audit",
+    "claude-skills",
+    "claude-code",
+    "google-ads",
+    "meta-ads",
+    "facebook-ads",
+    "ga4",
+    "google-analytics",
+    "shopify",
+    "woocommerce",
+    "attribution",
+    "double-counting",
+    "conversion-value",
+    "troas",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

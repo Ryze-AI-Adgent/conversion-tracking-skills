@@ -1,0 +1,60 @@
+Transaction ID,Date,Session source / medium,Session campaign,Purchase revenue
+1201,20261116,(direct) / (none),(direct),45.11
+1202,20261116,google / cpc,Search - Brand,108.07
+1203,20261116,google / cpc,Search - Brand,95.58
+1204,20261116,facebook / paid,Retargeting - 30d,93.31
+1205,20261116,google / cpc,PMax - All products,85.18
+1207,20261116,(direct) / (none),(direct),71.32
+1208,20261116,facebook / paid,Retargeting - 30d,77.31
+1209,20261117,google / organic,(organic),71.25
+1210,20261117,google / cpc,PMax - All products,119.07
+1211,20261117,google / cpc,Search - Brand,76.66
+1212,20261117,google / organic,(organic),73.02
+1213,20261117,facebook / paid,Retargeting - 30d,38.38
+1214,20261117,(direct) / (none),(direct),1.00
+1216,20261117,paypal.com / referral,(referral),81.50
+1217,20261117,facebook / paid,Retargeting - 30d,86.34
+1218,20261117,facebook / paid,Prospecting - Broad,93.28
+1219,20261117,google / cpc,PMax - All products,67.66
+1220,20261118,paypal.com / referral,(referral),82.44
+1222,20261118,facebook / paid,Prospecting - Broad,40.05
+1223,20261118,google / cpc,Search - Brand,95.32
+1224,20261118,newsletter / email,black-friday-teaser,123.17
+1225,20261118,google / cpc,Search - Generic,75.70
+1226,20261118,google / cpc,Search - Generic,111.72
+1227,20261118,facebook / paid,Retargeting - 30d,59.19
+1228,20261118,newsletter / email,black-friday-teaser,60.13
+1229,20261119,google / cpc,Search - Brand,108.38
+1230,20261119,google / cpc,Search - Brand,54.34
+1230,20261119,google / cpc,Search - Brand,54.34
+1231,20261119,google / organic,(organic),85.67
+1232,20261119,(direct) / (none),(direct),96.76
+1233,20261119,google / cpc,PMax - All products,112.15
+1234,20261119,google / cpc,Search - Brand,114.88
+1236,20261119,instagram / paid,Prospecting - Broad,116.19
+1237,20261119,facebook / paid,Prospecting - Broad,74.92
+1238,20261119,facebook / paid,Retargeting - 30d,69.42
+1240,20261119,google / organic,(organic),84.34
+1241,20261120,instagram / paid,Prospecting - Broad,97.65
+1242,20261120,(direct) / (none),(direct),102.67
+1244,20261120,google / cpc,Search - Generic,79.05
+1245,20261120,(direct) / (none),(direct),103.18
+1246,20261120,google / cpc,PMax - All products,46.16
+1247,20261120,google / organic,(organic),67.39
+1248,20261120,instagram / paid,Retargeting - 30d,61.43
+1249,20261120,google / cpc,Search - Generic,58.44
+1250,20261121,google / cpc,PMax - All products,122.98
+1251,20261121,(direct) / (none),(direct),117.70
+1252,20261121,(direct) / (none),(direct),42.11
+1253,20261121,facebook / paid,Prospecting - Broad,76.44
+1254,20261121,facebook / paid,Retargeting - 30d,58.64
+1256,20261121,google / cpc,Search - Generic,70.04
+1257,20261121,google / cpc,Search - Brand,119.40
+1258,20261122,facebook / paid,Retargeting - 30d,74.51
+1259,20261122,(direct) / (none),(direct),66.96
+1260,20261122,google / cpc,Search - Generic,61.43
+1261,20261122,google / organic,(organic),58.88
+1262,20261122,(direct) / (none),(direct),41.95
+1263,20261122,facebook / paid,Retargeting - 30d,105.54
+1265,20261122,google / cpc,Search - Generic,103.94
+1266,20261122,google / cpc,Search - Brand,70.63

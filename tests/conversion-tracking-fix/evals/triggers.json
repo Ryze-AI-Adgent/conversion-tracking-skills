@@ -1,0 +1,58 @@
+{
+  "skill": "conversion-tracking-fix",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "GA4 shows no purchases since we switched WooCommerce to the new Checkout block on 17 November. Orders are normal. What broke and how do I fix it?",
+    "Meta Events Manager shows about twice as many Purchase events as our Shopify orders. Pixel and Conversions API are both on. How do I stop the double counting?",
+    "Our Google Ads conversions dropped by half overnight but orders did not. We have a Google tag purchase and a GA4 imported purchase, both Primary.",
+    "My Shopify purchase tracking stopped at the end of August. The tag was in Additional Scripts on the thank-you page. What do I do now?",
+    "How do I set up purchase conversion tracking right for Google Ads, Meta and GA4 on WooCommerce without counting orders twice?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Compare Google Ads, Meta and GA4 with our Shopify orders day by day for the last 30 days and rank problems by ad spend.",
+      "similar_because": "conversion tracking, Google Ads, Meta, GA4, orders",
+      "right_skill": "conversion-tracking-check (this repository)"
+    },
+    {
+      "prompt": "Meta and Google Ads together claim 75 purchases for 64 Shopify orders last week. How many orders did each really drive?",
+      "similar_because": "Meta, Google Ads, purchases above orders",
+      "right_skill": "attribution-reconciler (this repository)"
+    },
+    {
+      "prompt": "Build UTM links for our newsletter so the visits show up in GA4.",
+      "similar_because": "GA4, tracking",
+      "right_skill": "utm-tracking-generator in marketing-skills (https://github.com/irinabuht12-oss/ryze-claude-marketing-skills)"
+    },
+    {
+      "prompt": "Should we use data-driven or last-click attribution in Google Ads?",
+      "similar_because": "Google Ads, conversions, attribution",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description; before the next round of edits, have a separate session write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "since the checkout redesign our thank you page tracking seems dead, ga4 flat zero, ads half. woo store. page source attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Leads arrive in our inbox every day but Google Ads shows zero conversions for the contact form. Why?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write five new Facebook ad headlines for our winter sale.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which of my Meta ad sets should I pause to cut wasted spend?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

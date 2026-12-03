@@ -1,0 +1,12 @@
+Campaign,Bid strategy type,Campaign goals,Conversion action,Conversions,All conv.
+Search - Brand,Target ROAS,Account goals,Purchase (Google tag),120,120
+Search - Brand,Target ROAS,Account goals,Shop - GA4 (web) purchase,95,95
+Search - Brand,Target ROAS,Account goals,Wholesale enquiry form,3,3
+Search - Generic,Maximize conversion value,Account goals,Purchase (Google tag),110,110
+Search - Generic,Maximize conversion value,Account goals,Shop - GA4 (web) purchase,88,88
+Search - Generic,Maximize conversion value,Account goals,Wholesale enquiry form,12,12
+Performance Max - All products,Maximize conversion value,Custom goal: Online sales (Google tag),Purchase (Google tag),105,105
+Performance Max - All products,Maximize conversion value,Custom goal: Online sales (Google tag),Shop - GA4 (web) purchase,0,81
+Search - Wholesale,Manual CPC,Account goals,Purchase (Google tag),14,14
+Search - Wholesale,Manual CPC,Account goals,Shop - GA4 (web) purchase,10,10
+Search - Wholesale,Manual CPC,Account goals,Wholesale enquiry form,41,41

@@ -1,0 +1,72 @@
+{
+  "id": "L04",
+  "title": "Conversion tracking reconciliation",
+  "prompt": "How many eligible orders appear in GA4?",
+  "left_title": "Skill with exports",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve shopify-orders.csv",
+    "Retrieve ga4-transactions.csv",
+    "Retrieve google-ads-purchases-by-campaign-daily.csv"
+  ],
+  "right_steps": [
+    "Connect the relevant platform in Ryze",
+    "Use matching IDs when exposed; export if missing",
+    "Ask Claude using the installed skill"
+  ],
+  "left_note": "Keep one store and date range.",
+  "right_note": "Illustrative connection flow. Sample data. Some inputs are still supplied separately.",
+  "right_kind": "documented",
+  "result_title": "Order IDs matched 89.06%",
+  "rows": [
+    [
+      "Matched orders",
+      "57 / 64"
+    ],
+    [
+      "Missing eligible orders",
+      "7"
+    ],
+    [
+      "Duplicate GA4 ID",
+      "1230"
+    ]
+  ],
+  "evidence": "README.md; skills/attribution-reconciler/scripts/order_coverage.py",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "shopify-orders.csv",
+    "ga4-transactions.csv",
+    "google-ads-purchases-by-campaign-daily.csv"
+  ],
+  "left_origin": "Orders and GA4 exports",
+  "left_target": "Attach reconciler files",
+  "left_button": "Compare orders in Claude",
+  "right_actor": "Ryze AI · Shopify + GA4",
+  "right_state": "Authorized source in sample",
+  "right_button": "Run coverage check",
+  "right_progress": "Reading the sample reports…",
+  "right_done": "Connected example; sample data",
+  "right_platform": "Shopify + GA4",
+  "right_connect_button": "Connect Shopify + GA4",
+  "right_manual_input": "Use matching IDs when exposed; export if missing",
+  "right_prompt": "Compare eligible orders with GA4 transaction IDs.",
+  "right_result_title": "Reconciliation by matched order ID",
+  "right_result_rows": [
+    [
+      "Shopify orders",
+      "Authorized"
+    ],
+    [
+      "GA4 transactions",
+      "If IDs exposed"
+    ],
+    [
+      "Matching window",
+      "Same dates"
+    ]
+  ],
+  "right_evidence": "README.md; connector/README.md",
+  "left_transfer_mode": "exports"
+}

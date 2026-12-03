@@ -1,0 +1,22 @@
+{
+  "name": "conversion-tracking-skills",
+  "description": "Conversion tracking Claude skills for Google Ads, Meta Ads, and GA4. Check counts against orders, diagnose tracking breaks, reconcile attribution, and check purchase values.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-conversion-tracking-skills&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "conversion-tracking",
+      "source": "./",
+      "version": "1.2.1",
+      "description": "Five skills for conversion audits, tracking fixes, attribution, conversion values, and release acceptance. Start with exports or controlled test evidence."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.1",
+      "description": "Add the Ryze AI connector for Google Ads, Meta Ads, GA4, and Shopify reports."
+    }
+  ]
+}
