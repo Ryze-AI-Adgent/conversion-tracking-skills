@@ -23,7 +23,7 @@
 
 ## Workflow preview
 
-<!-- RYZE_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/c11c0144-b95c-406f-a79e-78e453daa8c9
 
 <p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Conversion Tracking Claude Skills for Google Ads, Meta Ads, and GA4 workflow comparison"></p>
 
